@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Remote Interface Suite</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg: #0b1220;
+			--panel: rgba(255, 255, 255, 0.03);
+			--card: rgba(255, 255, 255, 0.06);
+			--primary: #6cf0ff;
+			--accent: #7b6cff;
+			--text: #e8edf8;
+			--muted: #9aa4bb;
+			--grid: linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+							linear-gradient(0deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+		}
+
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font-family: "Space Grotesk", sans-serif;
+			line-height: 1.6;
+			min-height: 100vh;
+      position: relative;
+        }
+
+        .bg-images {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image: url('d:/temp/배경.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.2;
+        }
+			
+
+		nav {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 18px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font-weight: 700;
+			letter-spacing: 0.4px;
+		}
+
+		.brand .logo {
+			width: 38px;
+			height: 38px;
+			border-radius: 12px;
+			background: linear-gradient(135deg, var(--primary), var(--accent));
+			display: grid;
+			place-items: center;
+			font-weight: 700;
+			color: #0b1220;
+			box-shadow: 0 10px 30px rgba(108, 240, 255, 0.25);
+		}
+
+		.nav-links {
+			display: flex;
+			gap: 14px;
+			flex-wrap: wrap;
+			margin-left: auto;
+		}
+
+		.nav-links a {
+			color: var(--muted);
+			text-decoration: none;
+			padding: 10px 12px;
+			border-radius: 10px;
+			transition: color 0.2s ease, background 0.2s ease;
+		}
+
+		.nav-links a:hover {
+			color: var(--primary);
+			background: rgba(255, 255, 255, 0.04);
+		}
+
+		.hero {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 80px 20px 60px;
+			display: grid;
+			gap: 32px;
+			align-items: center;
+			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+			background: rgba(11, 18, 32, 0.92);
+			border-radius: 16px;
+		}
+
+		.hero h1 {
+			font-size: clamp(32px, 4vw, 48px);
+			margin: 0 0 16px;
+			line-height: 1.15;
+		}
+
+		.hero p {
+			color: var(--muted);
+			margin: 0 0 24px;
+		}
+
+		.hero-visual {
+			position: relative;
+			background: var(--panel);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 18px;
+			padding: 24px;
+			overflow: hidden;
+			min-height: 280px;
+			box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+		}
+
+		.hero-visual::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: radial-gradient(circle at 20% 30%, rgba(108, 240, 255, 0.2), transparent 40%),
+									radial-gradient(circle at 80% 70%, rgba(123, 108, 255, 0.2), transparent 40%);
+			pointer-events: none;
+		}
+
+		.visual-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 12px;
+			position: relative;
+			z-index: 1;
+		}
+
+		.visual-card {
+			background: var(--card);
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			border-radius: 12px;
+			padding: 12px;
+			display: grid;
+			gap: 8px;
+			min-height: 110px;
+			animation: float 8s ease-in-out infinite;
+		}
+
+		.visual-card:nth-child(2) { animation-delay: 0.8s; }
+		.visual-card:nth-child(3) { animation-delay: 1.6s; }
+		.visual-card:nth-child(4) { animation-delay: 2.4s; }
+
+		.chip {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			padding: 6px 10px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.07);
+			color: var(--primary);
+			font-weight: 600;
+			font-size: 12px;
+		}
+
+		.metric {
+			font-size: 20px;
+			font-weight: 700;
+		}
+
+		.muted { color: var(--muted); }
+
+		.btn-row {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.card .btn-row {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(140px, 1fr));
+			gap: 10px;
+			justify-items: center;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 16px;
+			border-radius: 12px;
+			border: 1px solid rgba(255, 255, 255, 0.08);
+			color: var(--text);
+			text-decoration: none;
+			font-weight: 600;
+			transition: transform 0.18s ease, box-shadow 0.18s ease, border 0.18s ease;
+		}
+
+		.btn.primary {
+			background: linear-gradient(135deg, var(--primary), var(--accent));
+			color: #0b1220;
+			box-shadow: 0 10px 25px rgba(108, 240, 255, 0.3);
+		}
+
+		.btn.secondary { background: rgba(255, 255, 255, 0.05); }
+
+		.btn:hover { transform: translateY(-2px); }
+
+		.section {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 40px 20px 80px;
+			background: rgba(11, 18, 32, 0.92);
+			border-radius: 16px;
+			margin-bottom: 20px;
+		}
+
+		.section h2 { margin: 0 0 14px; font-size: 26px; }
+		.section p { margin: 0 0 28px; color: var(--muted); }
+
+		.cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 18px;
+		}
+
+		.card {
+			background: var(--card);
+			border: 1px solid rgba(255, 255, 255, 0.06);
+			border-radius: 14px;
+			padding: 18px;
+			display: grid;
+			gap: 12px;
+			transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-4px);
+			border-color: rgba(108, 240, 255, 0.4);
+			box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+		}
+
+		.card h3 { margin: 0; font-size: 18px; }
+		.card p { margin: 0; color: var(--muted); }
+
+		.pill {
+			display: inline-flex;
+			padding: 6px 10px;
+			border-radius: 999px;
+			background: rgba(108, 240, 255, 0.12);
+			color: var(--primary);
+			font-weight: 600;
+			font-size: 12px;
+			letter-spacing: 0.3px;
+            white-space: nowrap;
+		}
+
+		.feature-list {
+			display: grid;
+			gap: 10px;
+			color: var(--muted);
+			font-size: 14px;
+		}
+
+		.feature-list span { color: var(--primary); font-weight: 700; }
+
+		footer {
+			max-width: 1100px;
+			margin: 0 auto;
+			padding: 26px 20px 60px;
+			color: var(--muted);
+			font-size: 14px;
+			border-top: 1px solid rgba(255, 255, 255, 0.06);
+		}
+
+		@keyframes float {
+			0%, 100% { transform: translateY(0px); }
+			50% { transform: translateY(-6px); }
+		}
+
+		@media (max-width: 640px) {
+			nav { padding: 16px; }
+			.hero { padding: 60px 16px 50px; }
+			.section { padding: 0 16px 70px; }
+		}
+	</style>
+</head>
+<body class="bg-grid">
+	<div class="bg-images"></div>
+	<header>
+		<nav>
+			<div class="brand">
+				<div class="logo">RI</div>
+				<div>Remote Interface Suite</div>
+			</div>
+			<div class="nav-links">
+				<a href="#suite">제품</a>
+				<a href="#features">특징</a>
+				<a href="#contact">문의</a>
+			</div>
+		</nav>
+	</header>
+
+
+	<main>
+		<section class="hero" id="top">
+			<div>
+				<div class="chip">원격 접속 + OPC UA + 시스템 인터페이스</div>
+				<h1>필드부터 클라우드까지 연결하는 차세대 인터페이스 스위트</h1>
+				<p>원격 데스크톱(Anydesk 스타일), OPC UA 서버/클라이언트, 그리고 산업 시스템 연동을 하나의 일관된 경험으로 제공합니다.</p>
+				<div class="btn-row">
+					<a class="btn primary" href="#suite">제품 살펴보기</a>
+					<a class="btn secondary" href="#contact">데모 문의</a>
+				</div>
+			</div>
+
+			<div class="hero-visual">
+				<div class="visual-grid">
+					<div class="visual-card">
+						<div class="chip">Remote Access</div>
+						<div class="metric">초저지연 스트림</div>
+						<div class="muted">256-bit 암호화, 세션 승인 흐름</div>
+					</div>
+					<div class="visual-card">
+						<div class="chip">OPC UA</div>
+						<div class="metric">Server / Client</div>
+						<div class="muted">주소공간 브라우저, 실시간 태그 모니터</div>
+					</div>
+					<div class="visual-card">
+						<div class="chip">Automation</div>
+						<div class="metric">Node Graph</div>
+						<div class="muted">드래그 앤 드롭 동작 매핑</div>
+					</div>
+					<div class="visual-card">
+						<div class="chip">Observability</div>
+						<div class="metric">Live Telemetry</div>
+						<div class="muted">로그/메트릭 스트림 대시보드</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" id="suite">
+			<h2>제품 라인업 (현재 개발중)</h2>
+			<p> RI Connect 개발 중이고 2026년 1월 출시예정, 나머지 3종은 2026년 상반기 런칭예정입니다.</p>
+			<div class="cards">
+				<article class="card">
+					<div class="pill">RI Connect</div>
+					<h3>원격 접속</h3>
+					<p>초저지연 화면 전송과 입력 제어, 세션 레코딩, 역할 기반 접근 제어를 지원합니다. 3가지 프로그램으로 구성됩니다:</p>
+					<div class="feature-list">
+						<div><span>1)</span> <strong>Viewer 프로그램</strong> - 원격 접속을 수행하는 클라이언트</div>
+						<div><span>2)</span> <strong>Host 프로그램</strong> - 원격 접속 대상이 되는 프로그램</div>
+						<div><span>3)</span> <strong>Relay 서버</strong> - 중간에서 연결을 중계하는 서비스</div>
+					</div>
+					<div class="btn-row" style="margin-top: 16px; align-items: center;">
+						<a class="btn primary" href="c:\work\902.ToyProject\05.AnyDesk개발\src\InternalRemoteDesktop\RemoteDesktop.Viewer\bin\Debug\net8.0-windows\windows.zip " style="font-size: 13px; padding: 8px 12px; width: 150px">Viewer 다운로드<br>(Win용)</a>
+                        <a class="btn primary" href="c:\work\902.ToyProject\05.AnyDesk개발\src\InternalRemoteDesktop\RemoteDesktop.Viewer.Avalonia\bin\Release\net8.0\linux-x64.zip" style="font-size: 13px; padding: 8px 12px; width: 150px">Viewer 다운로드<br>(Linux용)</a>
+						<a class="btn secondary" href="c:\work\902.ToyProject\05.AnyDesk개발\src\InternalRemoteDesktop\RemoteDesktop.Host\bin\net8.0-windows.zip " style="font-size: 13px; padding: 8px 12px; width:150px">Host 다운로드<br>(Win용)</a>
+						<a class="btn secondary" href="c:\work\902.ToyProject\05.AnyDesk개발\src\InternalRemoteDesktop\RemoteDesktop.Viewer.Avalonia\bin\Release\net8.0\linux-x64.zip" style="font-size: 13px; padding: 8px 12px; width:150px">Relay 다운로드<br>(Win용)</a>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="pill">RI OPC</div>
+					<h3>OPC UA 서버/클라이언트</h3>
+					<p>주소공간 브라우저, 태그 구독, 보안 정책(NONE~Sign&Encrypt) 설정을 직관적으로 제공합니다.</p>
+					<div class="feature-list">
+						<div><span>●</span> 서버/클라이언트 동시 구동</div>
+						<div><span>●</span> Discovery, 사용자/역할 정책</div>
+						<div><span>●</span> 태그 기록과 알람 이벤트 기록</div>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="pill">RI Bridge</div>
+					<h3>시스템 인터페이스</h3>
+					<p>REST, MQTT, Modbus 등 다양한 프로토콜을 노드 기반 플로우로 연결해 현장과 클라우드를 묶습니다.</p>
+					<div class="feature-list">
+						<div><span>●</span> 노드 그래프 편집기</div>
+						<div><span>●</span> 실시간 모니터링 패널</div>
+						<div><span>●</span> 템플릿/버전 관리</div>
+					</div>
+				</article>
+
+				<article class="card" aria-disabled="true">
+					<div class="pill">향후 확장</div>
+					<h3>추가 모듈 슬롯</h3>
+					<p>라이선스 관리, OTA 업데이트, 또는 보안 감사 모듈 등을 같은 UI 규칙으로 손쉽게 추가할 수 있습니다.</p>
+					<div class="feature-list">
+						<div><span>●</span> 동일한 네비게이션/카드 스타일</div>
+						<div><span>●</span> 색상/타이포 일관성 유지</div>
+						<div><span>●</span> 컴포넌트 재사용성 극대화</div>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<h2>핵심 특징</h2>
+			<div class="cards">
+				<article class="card">
+					<h3>보안 우선</h3>
+					<p>TLS, MFA, 역할 기반 접근 제어, 세션 감사 로그로 엔터프라이즈 환경에 적합합니다.</p>
+				</article>
+				<article class="card">
+					<h3>저지연 퍼포먼스</h3>
+					<p>Edge 최적화와 적응형 비트레이트로 원격 작업을 자연스럽게 유지합니다.</p>
+				</article>
+				<article class="card">
+					<h3>운영 가시성</h3>
+					<p>실시간 텔레메트리, 알람, 히트맵 대시보드로 문제를 빠르게 파악합니다.</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="contact">
+			<h2>문의 및 데모</h2>
+			<p>파일럿 테스트나 통합 시나리오가 있다면 연락 주세요.</p>
+			<div class="btn-row">
+				<a class="btn primary" href="mailto:whoansoo@gmail.com">이메일 문의</a>
+				<a class="btn secondary" href="#top">맨 위로</a>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		Remote Interface Suite · 보안형 원격 접속과 산업 인터페이스를 위한 통합 플랫폼
+	</footer>
+</body>
+</html>
